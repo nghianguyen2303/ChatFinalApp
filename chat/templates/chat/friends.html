@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-3 text-primary">
+        👥 Danh sách bạn bè
+    </h2>
+
+    {% if friends %}
+    <ul class="list-group mb-4">
+        {% for f in friends %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>
+                <strong>{{ f.name|default:f.username }}</strong>
+                <small class="text-muted">@{{ f.username }}</small>
+            </span>
+            <a href="{% url 'chat:chat' f.username %}" class="btn btn-sm btn-outline-primary">
+                💬 Nhắn tin
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="alert alert-info">Bạn chưa có bạn nào.</div>
+    {% endif %}
+
+    <h3 class="mt-5 text-success">📩 Lời mời kết bạn đến</h3>
+    {% if pending_in %}
+    <ul class="list-group mb-4">
+        {% for req in pending_in %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><strong>{{ req.sender.username }}</strong> đã gửi lời mời kết bạn.</span>
+            <div>
+                <a href="{% url 'chat:accept_friend_request' req.id %}" class="btn btn-sm btn-success">Chấp nhận</a>
+                <a href="{% url 'chat:decline_friend_request' req.id %}" class="btn btn-sm btn-outline-secondary">Từ
+                    chối</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="alert alert-light border">Không có lời mời nào đang chờ.</div>
+    {% endif %}
+
+    <h3 class="mt-5 text-warning">📤 Lời mời đã gửi</h3>
+    {% if pending_out %}
+    <ul class="list-group">
+        {% for req in pending_out %}
+        <li class="list-group-item">
+            <strong>{{ req.receiver.username }}</strong> —
+            <span class="text-muted">Đang chờ phản hồi...</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="alert alert-light border">Bạn chưa gửi lời mời nào.</div>
+    {% endif %}
+
+</div>
+{% endblock %}

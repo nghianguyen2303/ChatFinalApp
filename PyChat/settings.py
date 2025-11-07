@@ -111,8 +111,6 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
-LOGIN_REDIRECT_URL = "/chat/"
-LOGOUT_REDIRECT_URL = "/"
 
 # ==================== CHANNELS (WebSocket) ====================
 ASGI_APPLICATION = "PyChat.asgi.application"
@@ -161,3 +159,12 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = "phamduycuong2005241@gmail.com"      # Gmail thật
 EMAIL_HOST_PASSWORD = "gxscfatqdhwkjlgi"               # App password
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+<<<<<<< Updated upstream
+=======
+
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/chat/'
+LOGOUT_REDIRECT_URL = '/login/'
+
+SESSION_COOKIE_NAME = "pychat_sessionid"
+>>>>>>> Stashed changes

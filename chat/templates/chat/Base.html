@@ -1,6 +1,10 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="vi">
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 <head>
   <meta charset="UTF-8">
   <title>{% block title %}PyChat{% endblock %}</title>
@@ -10,7 +14,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: 'Poppins', sans-serif;
@@ -20,6 +27,15 @@
     }
     .chat-container { display: flex; height: 100vh; width: 100%; }
 
+<<<<<<< Updated upstream
+=======
+    .chat-container {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+    }
+
+>>>>>>> Stashed changes
     /* Sidebar */
     .sidebar {
       width: 28%;
@@ -30,33 +46,70 @@
       flex-direction: column;
     }
     .sidebar-header {
+      background: #009688;
+      color: white;
+      padding: 10px 16px;
+    }
+
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 16px;
-      background: #009688;
-      color: white;
     }
     .logo-link { color: white; text-decoration: none; font-weight: 600; font-size: 20px; }
     .header-actions { display: flex; align-items: center; gap: 12px; }
     .nav-btn {
+<<<<<<< Updated upstream
       color: white; background: transparent; border: none;
       font-size: 20px; cursor: pointer; transition: 0.2s;
+=======
+      color: white;
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+>>>>>>> Stashed changes
     }
-    .nav-btn:hover { opacity: 0.8; }
+
+    .nav-btn:hover {
+      opacity: 0.8;
+    }
 
     .avatar-sm {
       width: 40px; height: 40px; border-radius: 50%;
       object-fit: cover; cursor: pointer; border: 2px solid #fff; transition: 0.2s;
     }
-    .avatar-sm:hover { transform: scale(1.05); }
 
+<<<<<<< Updated upstream
     .friend-list { flex: 1; overflow-y: auto; background: #fff; }
     .friend-list li {
       border-bottom: 1px solid #f2f2f2;
       transition: background 0.2s;
     }
     .friend-list li:hover { background: #f7f7f7; }
+=======
+    .avatar-sm:hover {
+      transform: scale(1.05);
+    }
+
+    /* Friend List */
+    .friend-list {
+      flex: 1;
+      overflow-y: auto;
+      background: #fff;
+    }
+
+    .friend-list li {
+      border-bottom: 1px solid #f2f2f2;
+      transition: background 0.2s;
+    }
+
+    .friend-list li:hover {
+      background: #f7f7f7;
+    }
+
+>>>>>>> Stashed changes
     .friend-list a {
       display: flex; align-items: center; padding: 10px 14px;
       text-decoration: none; color: #000;
@@ -65,14 +118,32 @@
       width: 44px; height: 44px; border-radius: 50%;
       margin-right: 10px; object-fit: cover;
     }
+<<<<<<< Updated upstream
     .friend-name { font-weight: 600; margin-bottom: 2px; }
     .friend-username { font-size: 13px; color: #777; }
+=======
+
+    .friend-name {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .friend-username {
+      font-size: 13px;
+      color: #777;
+    }
+
+>>>>>>> Stashed changes
     .last-msg {
       font-size: 12px; color: #888;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px;
     }
 
+<<<<<<< Updated upstream
     /* Chat */
+=======
+    /* Chat Main */
+>>>>>>> Stashed changes
     .chat-main {
       flex: 1;
       display: flex;
@@ -82,12 +153,94 @@
     }
     .empty-chat { margin: auto; color: #777; text-align: center; }
 
+<<<<<<< Updated upstream
     /* Modal */
     .modal {
       display: none; position: fixed; z-index: 1000; inset: 0;
       background-color: rgba(0,0,0,0.4);
+=======
+    .empty-chat {
+      margin: auto;
+      color: #777;
+      text-align: center;
     }
+
+    /* Friend Request Dropdown */
+    .friend-requests-toggle {
+      width: 100%;
+      background: #f9f9f9;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+      padding: 10px 12px;
+    }
+
+    .friend-requests-wrapper {
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .friend-request-box {
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      transition: transform 0.2s ease;
+    }
+
+    .friend-request-box:hover {
+      transform: scale(1.02);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge-count {
+      background: #dc3545;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 10px;
+      margin-left: 5px;
+    }
+
+    .friend-list li.highlight,
+    .group-box.highlight {
+      background-color: #d0f0c0 !important;
+      transition: background-color 0.6s ease;
+    }
+
+    /* Modal nhóm */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      align-items: center;
+      justify-content: center;
+>>>>>>> Stashed changes
+    }
+
     .modal-content {
+<<<<<<< Updated upstream
       background: #fff; border-radius: 10px; width: 340px;
       margin: 10% auto; padding: 20px;
       box-shadow: 0 4px 8px rgba(0,0,0,0.2);
@@ -96,6 +249,15 @@
     @keyframes fadeIn {
       from {opacity: 0; transform: translateY(-10px);}
       to {opacity: 1; transform: translateY(0);}
+=======
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      animation: fadeIn .3s ease;
+>>>>>>> Stashed changes
     }
 
     /* Highlight khi có tin mới */
@@ -111,30 +273,33 @@
     <!-- Sidebar -->
     <div class="sidebar">
       <div class="sidebar-header">
-        <div class="d-flex align-items-center gap-2">
-          <a href="{% url 'chat:index' %}" class="logo-link">PyChat</a>
-          <button class="nav-btn" id="createGroupBtn" title="Tạo nhóm">👥</button>
-        </div>
+        <div class="header-top">
+          <div class="d-flex align-items-center gap-2">
+            <a href="{% url 'chat:index' %}" class="logo-link">PyChat</a>
+            <button class="nav-btn" id="createGroupBtn" title="Tạo nhóm">👥</button>
+          </div>
 
-        <div class="header-actions">
-          <a href="{% url 'chat:search' %}" class="nav-btn" title="Tìm kiếm bạn bè">🔍</a>
+          <div class="header-actions">
+            <a href="{% url 'chat:search' %}" class="nav-btn" title="Tìm kiếm bạn bè">🔍</a>
 
-          {% if user.is_authenticated %}
-          <form method="post" action="{% url 'logout' %}" style="margin:0;">
-            {% csrf_token %}
-            <button type="submit" class="nav-btn" title="Đăng xuất">🚪</button>
-          </form>
-          {% else %}
-          <a href="{% url 'login' %}" class="nav-btn">Login</a>
-          <a href="/signup" class="nav-btn">Register</a>
-          {% endif %}
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}" style="margin:0;">
+              {% csrf_token %}
+              <button type="submit" class="nav-btn" title="Đăng xuất">🚪</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}" class="nav-btn">Login</a>
+            <a href="/signup" class="nav-btn">Register</a>
+            {% endif %}
 
-          <a href="{% url 'chat:view_profile' username=request.user.username %}">
-            <img src="{% static 'images/user_image.jpg' %}" class="avatar-sm" alt="Profile">
-          </a>
+            <a href="{% url 'chat:view_profile' username=request.user.username %}">
+              <img src="{% static 'images/user_image.jpg' %}" class="avatar-sm" alt="Profile">
+            </a>
+          </div>
         </div>
       </div>
 
+<<<<<<< Updated upstream
       <!-- Sidebar List -->
       <ul class="friend-list list-group list-group-flush" id="combinedChatList">
         {% for item in combined_list %}
@@ -167,10 +332,96 @@
               </a>
             </li>
           {% endif %}
+=======
+      <div class="friend-requests-toggle">
+        {% with pending_in|length as total_requests %}
+        <button id="toggleFriendRequests" class="btn btn-warning btn-sm w-100 fw-semibold text-dark shadow-sm">
+          🔔 Lời mời kết bạn
+          {% if total_requests > 0 %}
+          <span class="badge-count">{{ total_requests }}</span>
+          {% endif %}
+        </button>
+        {% endwith %}
+
+        <div id="friendRequestsBox" class="friend-requests-wrapper mt-2" style="display:none;">
+          {% if pending_in and pending_in|length > 0 %}
+          {% for req in pending_in %}
+          <div class="friend-request-box">
+            <p class="mb-1"><b>{{ req.sender.username }}</b> muốn kết bạn với bạn.</p>
+            <div class="d-flex justify-content-between">
+              <a href="{% url 'chat:accept_friend_request' req.id %}" class="btn btn-success btn-sm">Chấp nhận</a>
+              <a href="{% url 'chat:decline_friend_request' req.id %}" class="btn btn-outline-danger btn-sm">Từ chối</a>
+            </div>
+          </div>
+          {% endfor %}
+          {% else %}
+          <p class="text-muted small text-center m-0">Không có lời mời nào.</p>
+          {% endif %}
+
+        </div>
+        <!-- 👥 Danh sách bạn bè -->
+        <!-- 👥 Danh sách bạn bè -->
+        <div class="friend-toggle border-top p-2 bg-light">
+          <button id="toggleFriends" class="btn btn-light btn-sm w-100 fw-semibold shadow-sm">
+            👥 Danh sách bạn bè
+          </button>
+
+          <div id="friendsBox" class="mt-2" style="display:none;">
+            {% if user_profile.friends_set.all %}
+            <ul class="list-group small">
+              {% for f in user_profile.friends_set.all %}
+              {% if f.friend and f.friend.username %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>{{ f.friend.name }} (@{{ f.friend.username }})</span>
+                <a href="{% url 'chat:chat' f.friend.username %}" class="btn btn-outline-primary btn-sm">Chat</a>
+              </li>
+              {% endif %}
+              {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-muted small text-center mb-0">Chưa có bạn bè nào.</p>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Danh sách bạn bè / nhóm -->
+      <ul class="friend-list list-group list-group-flush" id="combinedChatList">
+        {% for item in combined_list %}
+        {% if item.members %}
+        <li class="list-group-item group-box" data-groupid="{{ item.id }}">
+          <a href="{% url 'chat:group_chat' item.id %}">
+            <img src="{% static 'images/group_icon.png' %}" alt="Group">
+            <div class="d-flex flex-column">
+              <span class="friend-name">{{ item.name }}</span>
+              <span class="friend-username text-muted">{{ item.members.count }} thành viên</span>
+              {% if item.last_msg_time %}
+              <small class="text-muted">{{ item.last_msg_time|date:"H:i • d/m/Y" }}</small>
+              {% endif %}
+            </div>
+          </a>
+        </li>
+        {% else %}
+        <li class="list-group-item friend-box" data-username="{{ item.username }}">
+          <a href="{% url 'chat:chat' item.username %}">
+            <img src="{% static 'images/user_image.jpg' %}" alt="Avatar">
+            <div class="d-flex flex-column">
+              <span class="friend-name">{{ item.name }}</span>
+              <span class="friend-username">@{{ item.username }}</span>
+              {% if item.last_msg_preview %}
+              <span class="last-msg">{{ item.last_msg_preview|truncatechars:25 }}</span>
+              {% endif %}
+            </div>
+          </a>
+        </li>
+        {% endif %}
+>>>>>>> Stashed changes
         {% endfor %}
       </ul>
     </div>
 
+<<<<<<< Updated upstream
     <!-- Chat main area -->
    <!-- Chat main area -->
   <div class="chat-main">
@@ -179,47 +430,105 @@
   </div>
 
 
+=======
+    <!-- Chat main -->
+    <div class="chat-main">
+      {% block content %}
+      {% endblock %}
+    </div>
+  </div>
+
+>>>>>>> Stashed changes
   <!-- Modal Tạo Nhóm -->
   <div id="groupModal" class="modal">
     <div class="modal-content">
       <h5 class="mb-3 text-center">Tạo nhóm mới</h5>
-      <form id="createGroupForm" method="post" action="{% url 'chat:create_group' %}">
+      <form id="createGroupForm" method="post" enctype="multipart/form-data" action="{% url 'chat:create_group' %}">
         {% csrf_token %}
         <input type="text" name="group_name" class="form-control mb-3" placeholder="Nhập tên nhóm..." required>
 
         <label class="fw-bold mb-2">Chọn thành viên:</label>
         <div style="max-height:150px;overflow-y:auto;">
+<<<<<<< Updated upstream
           {% for f in user_profile.friends_set.all %}
           <div class="form-check">
             <input class="form-check-input" type="checkbox" name="members" value="{{ f.friend.id }}" id="m{{ f.friend.id }}">
             <label class="form-check-label" for="m{{ f.friend.id }}">{{ f.friend.name }} (@{{ f.friend.username }})</label>
+=======
+          {% if user_profile and user_profile.friends_set.all %}
+          {% for f in user_profile.friends_set.all %}
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="members" value="{{ f.friend.id }}"
+              id="m{{ f.friend.id }}">
+            <label class="form-check-label" for="m{{ f.friend.id }}">{{ f.friend.name }} (@{{ f.friend.username
+              }})</label>
+>>>>>>> Stashed changes
           </div>
-          {% empty %}
-          <p class="text-muted small">Chưa có bạn bè nào để thêm vào nhóm.</p>
           {% endfor %}
+          {% else %}
+          <p class="text-muted small">Chưa có bạn bè nào để thêm vào nhóm.</p>
+          {% endif %}
         </div>
 
         <button type="submit" class="btn btn-success w-100 mt-3">Tạo nhóm</button>
+        <button type="button" class="btn btn-outline-secondary w-100 mt-2" id="closeGroupModal">Hủy</button>
       </form>
     </div>
   </div>
 
   {% block scripts %}
   <script>
+<<<<<<< Updated upstream
     // Modal tạo nhóm
     document.addEventListener("DOMContentLoaded", () => {
       const groupModal = document.getElementById("groupModal");
       const createGroupBtn = document.getElementById("createGroupBtn");
       if (createGroupBtn && groupModal) {
         createGroupBtn.addEventListener("click", () => groupModal.style.display = "block");
+=======
+    document.addEventListener("DOMContentLoaded", () => {
+      const groupModal = document.getElementById("groupModal");
+      const createGroupBtn = document.getElementById("createGroupBtn");
+      const closeGroupModal = document.getElementById("closeGroupModal");
+
+      if (createGroupBtn && groupModal) {
+        createGroupBtn.addEventListener("click", () => groupModal.style.display = "flex");
+        closeGroupModal.addEventListener("click", () => groupModal.style.display = "none");
+>>>>>>> Stashed changes
         window.addEventListener("click", e => {
           if (e.target === groupModal) groupModal.style.display = "none";
         });
       }
+<<<<<<< Updated upstream
     });
 
     // Khi có tin nhắn mới => di chuyển bạn bè hoặc nhóm lên đầu
     window.moveFriendToTop = function(identifier) {
+=======
+
+      const toggleBtn = document.getElementById("toggleFriendRequests");
+      const toggleFriends = document.getElementById("toggleFriends");
+      const friendsBox = document.getElementById("friendsBox");
+      if (toggleFriends && friendsBox) {
+        toggleFriends.addEventListener("click", () => {
+          const visible = friendsBox.style.display === "block";
+          friendsBox.style.display = visible ? "none" : "block";
+          toggleFriends.innerText = visible ? "👥 Danh sách bạn bè" : "📂 Đang hiển thị bạn bè";
+        });
+      }
+
+      const box = document.getElementById("friendRequestsBox");
+      if (toggleBtn && box) {
+        toggleBtn.addEventListener("click", () => {
+          const visible = box.style.display === "block";
+          box.style.display = visible ? "none" : "block";
+          toggleBtn.innerText = visible ? "🔔 Lời mời kết bạn" : "📨 Đang hiển thị lời mời";
+        });
+      }
+    });
+
+    window.moveFriendToTop = function (identifier) {
+>>>>>>> Stashed changes
       const list = document.getElementById("combinedChatList");
       const item = list.querySelector(`[data-username='${identifier}'], [data-groupid='${identifier}']`);
       if (item) {
@@ -231,4 +540,5 @@
   </script>
   {% endblock %}
 </body>
+
 </html>

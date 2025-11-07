@@ -11,12 +11,19 @@
   </div>
 </div>
 {% endblock %}
+<<<<<<< Updated upstream
 
 {% block scripts %}
 {{ block.super }}
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+=======
+>>>>>>> Stashed changes
 
+{% block scripts %}
+{{ block.super }}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script>
+<<<<<<< Updated upstream
 /**
  * Script này chỉ xử lý phần hiển thị và cập nhật tin nhắn mới nhất
  * cho danh sách bạn bè/nhóm, không chạy WebSocket vì WebSocket được
@@ -85,5 +92,41 @@ function startPolling(senderId, receiverId) {
     });
   }, 2000);
 }
+=======
+  // Chỉ các hàm JS cần dùng cho trang index, tránh trùng block scripts lần 2
+
+  function scrollToEnd() {
+    const board = document.getElementById('board');
+    if (board) board.scrollTop = board.scrollHeight;
+  }
+
+  function flashGroup(groupId) {
+    const el = document.querySelector(`.group-box[data-groupid="${groupId}"]`);
+    if (!el) return;
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 800);
+  }
+
+  // Fallback polling (nếu cần dùng)
+  function startPolling(senderId, receiverId) {
+    const tpl = `
+      <div class="msg incoming">
+        <div class="bubble">{description}</div>
+        <div class="meta">{time}</div>
+      </div>`;
+    setInterval(() => {
+      $.get(`/api/messages/${senderId}/${receiverId}`, function (data) {
+        if (!data || !data.length) return;
+        for (let i = 0; i < data.length; i++) {
+          const html = tpl
+            .replace('{description}', data[i].description)
+            .replace('{time}', (data[i].time || '').slice(0, 5));
+          $('#board').append(html);
+        }
+        scrollToEnd();
+      });
+    }, 2000);
+  }
+>>>>>>> Stashed changes
 </script>
 {% endblock %}

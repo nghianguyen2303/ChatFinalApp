@@ -4,6 +4,22 @@ from django.core.validators import FileExtensionValidator
 from django.contrib.auth.models import User
 from django.utils import timezone
 import random, string
+<<<<<<< Updated upstream
+=======
+
+class FriendRequest(models.Model):
+    sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name="sent_requests")
+    receiver = models.ForeignKey(User, on_delete=models.CASCADE, related_name="received_requests")
+    created_at = models.DateTimeField(default=timezone.now)
+    status = models.CharField(
+        max_length=10,
+        choices=[("pending", "Pending"), ("accepted", "Accepted"), ("declined", "Declined")],
+        default="pending"
+    )
+
+    def __str__(self):
+        return f"{self.sender.username} → {self.receiver.username} ({self.status})"
+>>>>>>> Stashed changes
 
 # 🧍 Hồ sơ người dùng
 class UserProfile(models.Model):
@@ -90,11 +106,11 @@ class Messages(models.Model):
 
 # 👥 Danh sách bạn bè
 class Friends(models.Model):
-    user = models.ForeignKey(UserProfile, on_delete=models.CASCADE)
-    friend = models.IntegerField()  # ID bạn bè (UserProfile.id)
+    user = models.ForeignKey(UserProfile, on_delete=models.CASCADE, related_name="friends_set")
+    friend = models.ForeignKey(UserProfile, on_delete=models.CASCADE, related_name="friends_with")
 
     def __str__(self):
-        return f"{self.user.username} ↔ {self.friend}"
+        return f"{self.user.username} ↔ {self.friend.username}"
 
 
 # 🏘️ Nhóm chat
@@ -165,6 +181,7 @@ class GroupMessage(models.Model):
 
 # OTP
 
+<<<<<<< Updated upstream
 class LoginOTP(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     code = models.CharField(max_length=6)
@@ -172,3 +189,5 @@ class LoginOTP(models.Model):
 
     def __str__(self):
         return f"OTP cho {self.user.username}: {self.code}"
+=======
+>>>>>>> Stashed changes

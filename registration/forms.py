@@ -5,41 +5,38 @@ from chat.models import UserProfile
 
 
 class SignUpForm(forms.Form):
-
     username = forms.CharField(min_length=5, max_length=20)
     name = forms.CharField(max_length=25, label="Name")
     email = forms.EmailField(label="Email")
     password1 = forms.CharField(label='Password', widget=forms.PasswordInput)
     password2 = forms.CharField(label="Confirm Password", widget=forms.PasswordInput)
 
-    def validate_username(self):
+    def clean_username(self):
         username = self.cleaned_data['username']
-        r = User.objects.filter(username=username)
-        if r.count():
-            return None
+        if User.objects.filter(username=username).exists():
+            raise forms.ValidationError("Username đã tồn tại.")
         return username
 
-    def validate_password(self):
-        password1 = self.cleaned_data['password1']
-        password2 = self.cleaned_data['password2']
-        if not password1 or not password2:
-            return None
-        elif password2 != password1:
-            return None
-        return password1
-
-    def validate_email(self):
+    def clean_email(self):
         email = self.cleaned_data['email']
-        r = UserProfile.objects.filter(email=email)
-        if r.count():
-            return None
+        if UserProfile.objects.filter(email=email).exists():
+            raise forms.ValidationError("Email đã được sử dụng.")
         return email
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password1 = cleaned_data.get("password1")
+        password2 = cleaned_data.get("password2")
+
+        if password1 != password2:
+            raise forms.ValidationError("Mật khẩu nhập lại không khớp.")
+        return cleaned_data
 
     def save(self, commit=True):
         user = User.objects.create_user(
-            self.cleaned_data['username'],
-            self.cleaned_data['email'],
-            self.cleaned_data['password1']
+            username=self.cleaned_data['username'],
+            email=self.cleaned_data['email'],
+            password=self.cleaned_data['password1']
         )
         return user
 

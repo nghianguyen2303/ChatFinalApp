@@ -10,6 +10,7 @@
 
     <form method="post" class="d-flex mb-4" style="gap: 8px;">
       {% csrf_token %}
+<<<<<<< Updated upstream
       <input 
         type="text" 
         name="search" 
@@ -18,6 +19,10 @@
         style="width: 280px;"
         value="{{ request.POST.search|default:'' }}"
       >
+=======
+      <input type="text" name="search" placeholder="Nhập tên hoặc username..." class="form-control"
+        style="width: 280px;" value="{{ request.POST.search|default:'' }}">
+>>>>>>> Stashed changes
       <button type="submit" class="btn btn-success">Tìm</button>
     </form>
 
@@ -26,16 +31,53 @@
         {% for user in users %}
         <li class="list-group-item d-flex align-items-center justify-content-between">
           <div class="d-flex align-items-center">
+<<<<<<< Updated upstream
             <img src="{% static 'images/user_image.jpg' %}" alt="avatar"
                  class="me-3" style="width:50px;height:50px;border-radius:50%;">
+=======
+            <img src="{% static 'images/user_image.jpg' %}" alt="avatar" class="me-3"
+              style="width:50px;height:50px;border-radius:50%;">
+>>>>>>> Stashed changes
             <div>
               <strong>{{ user.name }}</strong><br>
               <small class="text-muted">@{{ user.username }}</small>
             </div>
           </div>
+<<<<<<< Updated upstream
           <div class="btn-group">
             <a class="btn btn-sm btn-outline-primary" href="{% url 'chat:chat' user.username %}">💬 Chat</a>
             <a class="btn btn-sm btn-outline-success" href="{% url 'chat:addFriend' user.username %}">➕ Kết bạn</a>
+=======
+
+          <div class="btn-group">
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'chat:chat' user.username %}">💬 Chat</a>
+
+            {% if user.username in friend_usernames %}
+            <!-- ✅ Đã là bạn -->
+            <a href="{% url 'chat:unfriend' user.username %}" class="btn btn-sm btn-outline-danger"
+              onclick="return confirm('Bạn chắc chắn muốn huỷ kết bạn với {{ user.username }}?')">
+              ❌ Huỷ kết bạn
+            </a>
+
+            {% elif user.username in pending_out_usernames %}
+            <!-- 🕓 Đã gửi lời mời, đang chờ -->
+            <button class="btn btn-sm btn-secondary" disabled>⏳ Đang chờ phản hồi</button>
+
+            {% elif user.username in pending_in_usernames %}
+            <!-- 📩 Có lời mời đến -->
+            <div class="btn-group">
+              <a href="{% url 'chat:accept_friend_request' user.id %}" class="btn btn-sm btn-success">✅ Chấp nhận</a>
+              <a href="{% url 'chat:decline_friend_request' user.id %}" class="btn btn-sm btn-outline-secondary">❌ Từ
+                chối</a>
+            </div>
+
+            {% else %}
+            <!-- ➕ Chưa là bạn -->
+            <a class="btn btn-sm btn-outline-success" href="{% url 'chat:send_friend_request' user.username %}">
+              ➕ Gửi lời mời
+            </a>
+            {% endif %}
+>>>>>>> Stashed changes
           </div>
         </li>
         {% empty %}
@@ -47,4 +89,8 @@
     </div>
   </div>
 </div>
+<<<<<<< Updated upstream
 {% endblock %}
+=======
+{% endblock %}
+>>>>>>> Stashed changes

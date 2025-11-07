@@ -4,6 +4,7 @@ from . import views
 app_name = "chat"
 
 urlpatterns = [
+<<<<<<< Updated upstream
      # 🔐 Login, OTP
     
     path("verify-otp/", views.verify_otp, name="verify_otp"),
@@ -18,6 +19,25 @@ urlpatterns = [
     path("profile/<str:username>/", views.view_profile, name="view_profile"),
     path("filter/<str:username>/<str:type>/", views.filter_messages, name="filter_messages"),
     # 🏘️ Nhóm
+=======
+    # 🏡 Trang chính & tìm kiếm
+    path("", views.index, name="index"),
+    path("search/", views.search, name="search"),
+
+    # ➕ Kết bạn
+    path("addfriend/<str:name>/", views.addFriend, name="addFriend"),
+
+     # 🧑‍🤝‍🧑 ✅ THÊM DÒNG NÀY
+    path("friends/", views.friends_page, name="friends_page"),
+
+    path("unfriend/<str:username>/", views.unfriend, name="unfriend"),
+
+    # 👤 Hồ sơ & lọc tin nhắn
+    path("profile/<str:username>/", views.view_profile, name="view_profile"),
+    path("filter/<str:username>/<str:type>/", views.filter_messages, name="filter_messages"),
+    
+    # 🏘️ Nhóm chat
+>>>>>>> Stashed changes
     path("group/create/", views.create_group, name="create_group"),
     path("group/<int:group_id>/", views.group_chat, name="group_chat"),
     path("group/<int:group_id>/add_member/", views.add_member_to_group, name="add_member_to_group"),
@@ -25,16 +45,26 @@ urlpatterns = [
     path("group/<int:group_id>/remove/<str:username>/", views.remove_member, name="remove_member"),
     path("group/<int:group_id>/leave/", views.leave_group, name="leave_group"),
     path("group/<int:group_id>/clear/", views.clear_group_chat, name="clear_group_chat"),
+    path("friend/send/<str:username>/", views.send_friend_request, name="send_friend_request"),
+    path("friend/accept/<int:req_id>/", views.accept_friend_request, name="accept_friend_request"),
+    path("friend/decline/<int:req_id>/", views.decline_friend_request, name="decline_friend_request"),
 
+<<<<<<< Updated upstream
     # 🗑️ Xóa chat cá nhân
+=======
+    # 🗑️ Xóa & Upload
+>>>>>>> Stashed changes
     path("clear/<str:username>/", views.clear_personal_chat, name="clear_personal_chat"),
-
-    # 📎 Upload file (ảnh, tài liệu,…)
     path("upload/", views.upload_file, name="upload_file"),
+<<<<<<< Updated upstream
     
 
    
 
+=======
+    path("file/<str:file_id>/", views.serve_file, name="serve_file"),
+    path("recall_message/", views.recall_message, name="recall_message"),
+>>>>>>> Stashed changes
     # 💬 Chat cá nhân — luôn đặt cuối cùng
     path("<str:username>/", views.chats, name="chat"),
 ]

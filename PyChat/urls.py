@@ -1,13 +1,12 @@
 from django.contrib import admin
 from django.urls import path, include
-from chat import views as chat_views
-from registration import views as rv
 from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("admin/", admin.site.urls),
 
+<<<<<<< Updated upstream
     # 🔐 Custom login + verify OTP
     path('login/', chat_views.login_view, name='custom_login'),
     path('verify-otp/', chat_views.verify_otp, name='verify_otp'),
@@ -29,3 +28,12 @@ urlpatterns = [
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+=======
+    # 🔐 Auth routes
+    path("", include("registration.urls")),      # login, signup, verify-otp, logout
+
+    # 💬 Chat routes
+    path("chat/", include("chat.urls")),         # chat-related views
+]+ static(settings.STATIC_URL, document_root=settings.STATIC_ROOT) \
+    + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+>>>>>>> Stashed changes

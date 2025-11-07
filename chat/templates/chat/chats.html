@@ -16,13 +16,21 @@
       </div>
     </div>
     <div class="header-actions">
+<<<<<<< Updated upstream
       <button id="profileBtn" class="btn btn-sm btn-outline-secondary">👤 Hồ sơ</button>
+=======
+      <a href="{% url 'chat:view_profile' friend.username %}" 
+        class="btn btn-sm btn-outline-secondary">
+        👤 Hồ sơ
+      </a>
+>>>>>>> Stashed changes
       <button id="menuToggle" class="btn btn-sm btn-outline-dark">⋮</button>
     </div>
   </div>
 
   <!-- 🔹 Chat board -->
   <div id="board" class="chat-board">
+<<<<<<< Updated upstream
     {% for m in messages %}
       {% ifchanged m.date_only %}
         <div class="date-separator">
@@ -55,6 +63,52 @@
     {% endfor %}
   </div>
 
+=======
+  {% for m in messages %}
+    {% ifchanged m.date_only %}
+      <div class="date-separator">
+        {% if m.date_only == today %}Hôm nay{% else %}{{ m.date_only }}{% endif %}
+      </div>
+    {% endifchanged %}
+
+    <div class="msg {% if m.sender == curr_user.username %}msg-out{% else %}msg-in{% endif %}" id="msg-{{ m.id|default:'' }}">
+      <div class="bubble">
+        {% if m.file %}
+          {% with f=m.file %}
+            {% if f.type in ".jpg,.jpeg,.png,.gif,.webp" %}
+              <img src="{{ f.url }}" alt="{{ f.name }}" class="chat-image" loading="lazy">
+            {% elif f.type == ".pdf" %}
+              <a href="{{ f.url }}" target="_blank" class="file-btn pdf">📕 {{ f.name }}</a>
+            {% elif f.type in ".doc,.docx" %}
+              <a href="{{ f.url }}" target="_blank" class="file-btn word">📄 {{ f.name }}</a>
+            {% elif f.type in ".zip,.rar,.7z" %}
+              <a href="{{ f.url }}" target="_blank" class="file-btn zip">🗜 {{ f.name }}</a>
+            {% else %}
+              <a href="{{ f.url }}" target="_blank" class="file-btn other">📁 {{ f.name }}</a>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+
+        {% if m.content %}
+          <p>{{ m.content|escape }}</p>
+        {% endif %}
+
+        <span class="time">{{ m.timestamp }}</span>
+
+        {% if m.sender == curr_user.username %}
+          <button class="btn btn-sm btn-outline-danger recall-btn ms-2" data-id="{{ m.id|default:'' }}">
+            Thu hồi
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted text-center mt-3">Chưa có tin nhắn nào</p>
+  {% endfor %}
+</div>
+
+>>>>>>> Stashed changes
   <!-- 🔹 Form gửi tin -->
   <form id="chat-box" class="chat-input" autocomplete="off" enctype="multipart/form-data">
     {% csrf_token %}
@@ -66,6 +120,7 @@
 </div>
 
 <!-- 🔹 Sidebar -->
+<<<<<<< Updated upstream
 <div id="rightSidebar" class="right-sidebar">
   <div class="sidebar-header">
     <div>
@@ -118,10 +173,231 @@
 .sidebar-header { display:flex; justify-content:space-between; align-items:center; padding:15px; background:#009688; color:white; }
 </style>
 
+=======
+<!-- 🔹 Sidebar -->
+<div id="rightSidebar" class="right-sidebar">
+  <div class="sidebar-header">
+    <button id="closeSidebar" class="btn btn-sm btn-outline-light me-2">✕</button>
+    <h5 class="mb-0">User Info</h5>
+  </div>
+
+  <div class="user-section text-center p-4">
+    <img src="{% if friend.profile_image %}{{ friend.profile_image.url }}{% else %}{% static 'images/user_image.jpg' %}{% endif %}" 
+         alt="avatar" class="user-avatar mb-3">
+    <h5 class="mb-1">{{ friend.name }}</h5>
+    <p class="text-muted small">@{{ friend.username }}</p>
+  </div>
+
+  <div class="notif-section d-flex justify-content-between align-items-center px-4 py-2 border-top border-bottom">
+    <span><i class="bi bi-bell"></i> Notifications</span>
+    <label class="switch">
+      <input type="checkbox" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="media-tabs">
+    <button class="tab-btn active" data-tab="media">Media</button>
+    <button class="tab-btn" data-tab="files">Files</button>
+    <button class="tab-btn" data-tab="links">Links</button>
+  </div>
+
+  <div class="tab-content">
+    <div id="media" class="tab-panel active"></div>
+    <div id="files" class="tab-panel"></div>
+    <div id="links" class="tab-panel"></div>
+  </div>
+
+   <div class="user-actions text-center p-3 border-top">
+    <a href="{% url 'chat:clear_personal_chat' friend.username %}" 
+       class="btn btn-outline-danger btn-sm w-100"
+       onclick="return confirm('Xóa toàn bộ đoạn chat với {{ friend.name }}?')">
+       🗑 Xóa đoạn chat
+    </a>
+  </div>
+</div>
+
+
+
+<!-- 🔹 CSS -->
+<style>
+.chat-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 85vh;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: margin-right .3s ease;
+}
+
+/* Khi sidebar mở thì co khung chat */
+.chat-wrapper.shrink {
+  margin-right: 360px;
+}
+
+.chat-header { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; background: #f9f9f9; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.friend-name { font-weight: 600; font-size: 17px; }
+.chat-board { flex: 1; overflow-y: auto; background: #f5f7fa; padding: 18px; scroll-behavior: smooth; }
+.chat-board::-webkit-scrollbar { width: 6px; }
+.chat-board::-webkit-scrollbar-thumb { background: #ccc; border-radius: 6px; }
+.chat-board::-webkit-scrollbar-thumb:hover { background: #999; }
+.msg { display: flex; margin: 8px 0; align-items: flex-end; }
+.msg-in { justify-content: flex-start; }
+.msg-out { justify-content: flex-end; }
+.bubble { background: #fff; border-radius: 18px; padding: 10px 15px; max-width: 72%; box-shadow: 0 1px 3px rgba(0,0,0,0.06); word-wrap: break-word; }
+.msg-out .bubble { background: #dcf8c6; border-bottom-right-radius: 4px; }
+.bubble p { margin: 0; font-size: 15px; }
+.time { display: block; text-align: right; font-size: 11px; color: #777; margin-top: 4px; }
+.chat-image { max-width: 200px; max-height: 200px; border-radius: 8px; margin-bottom: 5px; display: block; cursor: pointer; transition: transform .2s; }
+.chat-image:hover { transform: scale(1.03); }
+.file-btn { display: inline-block; margin-bottom: 6px; padding: 6px 10px; border-radius: 6px; text-decoration: none; font-size: 14px; color: white; }
+.file-btn.pdf { background: #e53935; }
+.file-btn.word { background: #1976d2; }
+.file-btn.zip { background: #6d4c41; }
+.file-btn.other { background: #546e7a; }
+.chat-input { display: flex; align-items: center; padding: 10px 12px; border-top: 1px solid #ddd; background: #fafafa; }
+.chat-input input[type=text] { flex: 1; border: none; background: #fff; border-radius: 20px; padding: 10px 14px; font-size: 15px; outline: none; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.chat-input button { border: none; margin-left: 8px; width: 42px; height: 42px; font-size: 18px; border-radius: 50%; background: #4caf50; color: white; cursor: pointer; transition: .2s; }
+.chat-input button:hover { background: #43a047; transform: scale(1.05); }
+.file-upload { cursor: pointer; font-size: 20px; margin-right: 8px; }
+.date-separator { text-align: center; font-size: 12px; color: #666; margin: 10px 0; position: relative; }
+.date-separator::before, .date-separator::after { content: ""; position: absolute; top: 50%; width: 35%; height: 1px; background: #ccc; }
+.date-separator::before { left: 0; } .date-separator::after { right: 0; }
+
+/* Sidebar phải */
+.right-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2);
+  border-left: 1px solid #ccc;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform .3s ease;
+  z-index: 1001;
+}
+.right-sidebar.active {
+  transform: translateX(0);
+}
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #009688;
+  color: white;
+}
+.user-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #444;
+}
+.notif-section {
+  background: #2a2a2a;
+  color: #fff;
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+}
+.switch input { display: none; }
+.slider {
+  position: absolute; cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #555; border-radius: 22px;
+  transition: .4s;
+}
+.slider:before {
+  position: absolute; content: "";
+  height: 16px; width: 16px;
+  left: 3px; bottom: 3px;
+  background-color: white; border-radius: 50%;
+  transition: .4s;
+}
+input:checked + .slider { background-color: #7b4dff; }
+input:checked + .slider:before { transform: translateX(20px); }
+
+.media-tabs {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #aaa;
+  padding: 10px 0;
+  font-weight: 500;
+  cursor: pointer;
+  transition: .2s;
+}
+.tab-btn.active {
+  color: #b68cff;
+  border-bottom: 2px solid #b68cff;
+}
+.tab-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.user-actions a {
+  font-weight: 500;
+  transition: .2s;
+}
+.user-actions a:hover {
+  background: #ffebee;
+  border-color: #d32f2f;
+  color: #c62828;
+}
+.thumb-img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 5px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.thumb-img:hover { transform: scale(1.05); }
+
+.file-item, .link-item {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: #f2f2f2;
+  color: #333;
+  text-decoration: none;
+  word-break: break-all;
+}
+.file-item:hover, .link-item:hover {
+  background: #e0e0e0;
+}
+
+</style>
+
+
+>>>>>>> Stashed changes
 <!-- 🔹 JS -->
 {% block scripts %}
 {{ block.super }}
 <script>
+<<<<<<< Updated upstream
 (() => {
   const currUser = "{{ curr_user.username }}";
   const friendUser = "{{ friend.username }}";
@@ -252,6 +528,329 @@
 
   window.onload = () => setTimeout(scrollToEnd, 200);
 })();
+=======
+window.shownMsgs = new Set();
+
+// ===== 🎞️ Bộ lọc Media / Files / Links =====
+function renderTabContent() {
+  const mediaDiv = document.getElementById("media");
+  const filesDiv = document.getElementById("files");
+  const linksDiv = document.getElementById("links");
+
+  const messages = Array.from(document.querySelectorAll(".bubble"));
+  const images = [], files = [], links = [];
+
+  messages.forEach(bubble => {
+    bubble.querySelectorAll("img.chat-image").forEach(img => {
+      images.push(`<img src="${img.src}" class="thumb-img" loading="lazy">`);
+    });
+
+    bubble.querySelectorAll("a.file-btn").forEach(a => {
+      const name = a.textContent.trim();
+      files.push(`<a href="${a.href}" target="_blank" class="file-item">${name}</a>`);
+    });
+
+    bubble.querySelectorAll("p").forEach(p => {
+      const urlRegex = /(https?:\/\/[^\s]+)/g;
+      const found = p.innerText.match(urlRegex);
+      if (found) found.forEach(url => {
+        links.push(`<a href="${url}" target="_blank" class="link-item">${url}</a>`);
+      });
+    });
+  });
+
+  mediaDiv.innerHTML = images.length ? images.join("") : `<p class="text-muted text-center mt-3">Không có ảnh nào.</p>`;
+  filesDiv.innerHTML = files.length ? files.join("<br>") : `<p class="text-muted text-center mt-3">Không có file nào.</p>`;
+  linksDiv.innerHTML = links.length ? links.join("<br>") : `<p class="text-muted text-center mt-3">Không có link nào.</p>`;
+}
+(() => {
+  const currUser = "{{ curr_user.username }}";
+  const friendUser = "{{ friend.username }}";
+  const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  const board = document.getElementById("board");
+  const input = document.getElementById("msg_field");
+  const fileInput = document.getElementById("fileInput");
+  const fileLabel = document.querySelector(".file-upload");
+  const sidebar = document.getElementById("rightSidebar");
+  const menuBtn = document.getElementById("menuToggle");
+  const closeBtn = document.getElementById("closeSidebar");
+
+  // Sidebar toggle
+    // Khi sidebar mở thì co phần chat-wrapper
+  menuBtn.addEventListener("click", () => {
+    sidebar.classList.add("active");
+    document.querySelector(".chat-wrapper").classList.add("shrink");
+    renderTabContent();
+  });
+  closeBtn.addEventListener("click", () => {
+    sidebar.classList.remove("active");
+    document.querySelector(".chat-wrapper").classList.remove("shrink");
+  });
+
+  closeBtn.addEventListener("click", ()=>sidebar.classList.remove("active"));
+
+  const fmtTime = () => new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+  const scrollToEnd = () => {
+    board.scrollTo({
+      top: board.scrollHeight,
+      behavior: "smooth"
+    });
+  };
+
+  const escapeHtml = str => !str ? "" : str.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+
+  function appendMsg(id, sender, text, time, fileUrl, fileName = "", fileSize = 0) {
+  if (!id) id = crypto.randomUUID();
+  if (shownMsgs.has(id)) return;
+  shownMsgs.add(id);
+
+  const isMine = sender === currUser;
+  let content = "";
+
+  if (fileUrl) {
+    const lower = fileUrl.toLowerCase();
+    const name = fileName || decodeURIComponent(fileUrl.split("/").pop().split("?")[0]);
+
+    const sizeLabel = fileSize ? ` (${(fileSize / 1024 / 1024).toFixed(1)} MB)` : "";
+
+    if (/\.(jpg|jpeg|png|gif|webp)$/i.test(lower))
+      content += `<img src="${fileUrl}" class="chat-image" loading="lazy">`;
+    else if (lower.endsWith(".pdf"))
+      content += `<a href="${fileUrl}" target="_blank" class="file-btn pdf">📕 ${name}${sizeLabel}</a>`;
+    else if (/\.(doc|docx)$/i.test(lower))
+      content += `<a href="${fileUrl}" target="_blank" class="file-btn word">📄 ${name}${sizeLabel}</a>`;
+    else if (/\.(zip|rar|7z)$/i.test(lower))
+      content += `<a href="${fileUrl}" target="_blank" class="file-btn zip">🗜 ${name}${sizeLabel}</a>`;
+    else
+      content += `<a href="${fileUrl}" target="_blank" class="file-btn other">📁 ${name}${sizeLabel}</a>`;
+  }
+
+  if (text) content += `<p>${escapeHtml(text)}</p>`;
+  const html = `
+    <div id="msg-${id}" class="msg ${isMine ? "msg-out" : "msg-in"}">
+      <div class="bubble">
+        ${content}
+        <span class="time">${time}</span>
+      </div>
+    </div>`;
+  board.insertAdjacentHTML("beforeend", html);
+  setTimeout(() => {
+    scrollToEnd();
+    renderTabContent();
+  }, 50);
+  renderTabContent();
+}
+
+
+  // 🔒 Chặn socket trùng
+  if (window.chatSocket && window.chatSocket.readyState === WebSocket.OPEN) {
+    window.chatSocket.close();
+  }
+
+  const protocol = location.protocol === "https:" ? "wss" : "ws";
+  window.chatSocket = new WebSocket(`${protocol}://${location.host}/ws/chat/${friendUser}/`);
+  const socket = window.chatSocket;
+
+  socket.onopen = () => console.log("✅ Connected:", friendUser);
+  socket.onclose = () => console.log("🔌 Disconnected");
+  socket.onmessage = e => {
+    const data = JSON.parse(e.data);
+    if (data.error) return console.warn("⚠️", data.error);
+    if (data.sender === currUser) return;  // ✅ tránh echo
+    appendMsg(
+      data.message_id,
+      data.sender,
+      data.message,
+      data.time || fmtTime(),
+      data.file || null,
+      data.name || "",
+      data.size || 0
+    );
+    setTimeout(() => {
+      scrollToEnd();
+      renderTabContent();
+    }, 100);
+    window.moveFriendToTop(friendUser);
+  };
+
+  // 🔄 Gửi tin nhắn
+  const form = document.getElementById("chat-box");
+  if (!form._listenerAdded) {
+    form._listenerAdded = true;
+    form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const text = input.value.trim();
+  const file = fileInput.files[0];
+
+  let fileUrl = null, fileName = null, fileSize = 0, msgId = crypto.randomUUID();
+
+  if (file) {
+    fileLabel.innerHTML = "⏳";
+    const formData = new FormData();
+    formData.append("file", file);
+        try {
+          const res = await fetch("{% url 'chat:upload_file' %}", { 
+            method: "POST", 
+            headers: { "X-CSRFToken": csrfToken },
+            body: formData 
+          });
+          const data = await res.json();
+          if (res.ok && data.url) {
+            fileUrl  = data.url;
+            fileName = data.name || file.name;
+            fileSize = typeof data.size === "number" ? data.size : file.size || 0;
+          } else alert(data.error || "Lỗi tải file lên!");
+        } catch (err) {
+          console.error("❌ Upload failed:", err);
+        }
+        fileInput.value = "";
+        fileLabel.innerHTML = "📁";
+      }
+
+      if (!text && !fileUrl) return;
+      const time = fmtTime();
+
+      appendMsg(msgId, currUser, text, time, fileUrl, fileName, fileSize);
+      setTimeout(scrollToEnd, 100);
+      renderTabContent();
+      window.moveFriendToTop(friendUser);
+
+      if (socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({
+          message_id: msgId,
+          message: text,
+          sender: currUser,
+          receiver: friendUser,
+          file: fileUrl ? { url: fileUrl, name: fileName, size: fileSize } : null,
+          time
+        }));
+      } else {
+        alert("⚠️ Kết nối chưa sẵn sàng, thử lại sau 1–2 giây!");
+      }
+
+      input.value = "";
+      input.focus();
+    });
+
+  }
+
+  window.onload = () => setTimeout(() => {
+    scrollToEnd();
+    renderTabContent();
+  }, 300);
+})();
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      // Kiểm tra tên cookie
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
+document.querySelectorAll('.recall-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const msgId = btn.dataset.id;
+    if (!msgId) return;
+
+    // UX: khóa nút khi đang xử lý
+    btn.disabled = true;
+    const oldText = btn.textContent;
+    btn.textContent = "⏳...";
+
+    try {
+      const res = await fetch('/chat/recall_message/', {
+        method: 'POST',
+        headers: { 'X-CSRFToken': getCookie('csrftoken') },
+        body: new URLSearchParams({ msg_id: msgId })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        const msgBubble = btn.closest('.bubble');
+        if (msgBubble) {
+          msgBubble.innerHTML = '<p class="text-muted fst-italic">Tin nhắn đã bị thu hồi</p>';
+        }
+      } else {
+        alert(data.error || "Thu hồi thất bại");
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    } catch (e) {
+      alert("Lỗi mạng khi thu hồi. Thử lại nhé!");
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  });
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+// ===== 🎞️ Bộ lọc Media / Files / Links =====
+function renderTabContent() {
+  const mediaDiv = document.getElementById("media");
+  const filesDiv = document.getElementById("files");
+  const linksDiv = document.getElementById("links");
+
+  const messages = Array.from(document.querySelectorAll(".bubble"));
+  const images = [], files = [], links = [];
+
+  messages.forEach(bubble => {
+    // Ảnh
+    bubble.querySelectorAll("img.chat-image").forEach(img => {
+      images.push(`<img src="${img.src}" class="thumb-img" loading="lazy">`);
+    });
+
+    // File
+    bubble.querySelectorAll("a.file-btn").forEach(a => {
+      const name = a.textContent.trim();
+      files.push(`<a href="${a.href}" target="_blank" class="file-item">${name}</a>`);
+    });
+
+    // Link text (phát hiện URL trong message)
+    bubble.querySelectorAll("p").forEach(p => {
+      const urlRegex = /(https?:\/\/[^\s]+)/g;
+      const found = p.innerText.match(urlRegex);
+      if (found) found.forEach(url => {
+        links.push(`<a href="${url}" target="_blank" class="link-item">${url}</a>`);
+      });
+    });
+  });
+
+  // Gán kết quả
+  mediaDiv.innerHTML = images.length ? images.join("") : `<p class="text-muted text-center mt-3">Không có ảnh nào.</p>`;
+  filesDiv.innerHTML = files.length ? files.join("<br>") : `<p class="text-muted text-center mt-3">Không có file nào.</p>`;
+  linksDiv.innerHTML = links.length ? links.join("<br>") : `<p class="text-muted text-center mt-3">Không có link nào.</p>`;
+}
+
+// Khi bấm tab
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    renderTabContent();
+  });
+});
+
+// render ngay lần đầu mở sidebar
+document.getElementById("menuToggle").addEventListener("click", renderTabContent);
+
+>>>>>>> Stashed changes
 </script>
 {% endblock scripts %}
 {% endblock content %}
